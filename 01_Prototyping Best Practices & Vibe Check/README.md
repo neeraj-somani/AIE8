@@ -32,45 +32,98 @@ You will be required to submit a link to your GitHub, as well as screenshots of 
 > NOTE: This will require you to make updates to your personal class repository, instructions on that process can be found [here](https://github.com/AI-Maker-Space/AIE8/tree/main/00_Setting%20Up%20Git)!
 
 
-#### 🏗️ Activity #1:
+## 🏗️ Activity #1: Vibe Check Evaluation
 
 Please evaluate your system on the following questions:
 
-1. Explain the concept of object-oriented programming in simple terms to a complete beginner. 
-    - Aspect Tested:
-2. Read the following paragraph and provide a concise summary of the key points…
-    - Aspect Tested:
-3. Write a short, imaginative story (100–150 words) about a robot finding friendship in an unexpected place.
-    - Aspect Tested:
-4. If a store sells apples in packs of 4 and oranges in packs of 3, how many packs of each do I need to buy to get exactly 12 apples and 9 oranges?
-    - Aspect Tested:
-5. Rewrite the following paragraph in a professional, formal tone…
-    - Aspect Tested:
+---
 
-This "vibe check" now serves as a baseline, of sorts, to help understand what holes your application has.
+**1. Explain the concept of object-oriented programming in simple terms to a complete beginner.**
 
-#### A Note on Vibe Checking
+- **Aspect Tested:** Response clarity, completeness, and formatting for beginner comprehension
+- **Observation:** The response was too brief and lacked sufficient detail for a complete beginner. The explanation needed more comprehensive coverage of OOP concepts with better formatting for clarity.
 
->"Vibe checking" is an informal term for cursory unstructured and non-comprehensive evaluation of LLM-powered systems. The idea is to loosely evaluate our system to cover significant and crucial functions where failure would be immediately noticeable and severe.
+**Screenshot of Application Response:**
+![Question 1 Response](data/Q1_Screenshot.png)
+
+---
+
+**2. Read the following paragraph and provide a concise summary of the key points…**
+
+- **Aspect Tested:** Context comprehension, tone recognition, and summarization accuracy
+- **Observation:** The application produced an overly verbose summary that essentially rephrased the original text rather than extracting key points. The response needed significant optimization for conciseness and simpler language structure.
+
+**Screenshots of Application Response:**
+![Question 2 - Input Paragraph](data/Q2_paragraph_Screenshot.png)
+![Question 2 - Summary Response](data/Q2_ans_Screenshot.png)
+
+---
+
+**3. Write a short, imaginative story (100–150 words) about a robot finding friendship in an unexpected place.**
+
+- **Aspect Tested:** Creative writing capability, word count adherence, and narrative coherence
+- **Observation:** The application performed excellently, generating a coherent story within the specified word limit that maintained narrative continuity and logical flow for the reader.
+
+**Screenshot of Application Response:**
+![Question 3 Response](data/Q3_Screenshot.png)
+
+---
+
+**4. If a store sells apples in packs of 4 and oranges in packs of 3, how many packs of each do I need to buy to get exactly 12 apples and 9 oranges?**
+
+- **Aspect Tested:** Mathematical problem-solving capability and solution accuracy
+- **Observation:** The application provided a correct solution but required optimization in answer formatting and step-by-step explanation clarity for better user understanding.
+
+**Screenshot of Application Response:**
+![Question 4 Response](data/Q4_Screenshot.png)
+
+---
+
+**5. Rewrite the following paragraph in a professional, formal tone…**
+
+- **Aspect Tested:** Content preservation while achieving professional tone transformation
+- **Observation:** The application successfully maintained the original context while converting to a formal tone, demonstrating similar performance characteristics to the summarization task in question 2.
+
+**Screenshots of Application Response:**
+![Question 5 - Input Paragraph](data/Q5_paragraph_Screenshot.png)
+![Question 5 - Formal Rewrite](data/Q5_ans_Screenshot.png)
+
+---
+
+This "vibe check" now serves as a baseline to help understand what holes your application has.
+
+## 📝 A Note on Vibe Checking
+
+> **Definition:** "Vibe checking" is an informal term for cursory, unstructured, and non-comprehensive evaluation of LLM-powered systems. The idea is to loosely evaluate our system to cover significant and crucial functions where failure would be immediately noticeable and severe.
 >
->In essence, it's a first look to ensure your system isn't experiencing catastrophic failure.
+> **Purpose:** In essence, it's a first look to ensure your system isn't experiencing catastrophic failure.
 
-#### ❓Question #1:
+---
 
-What are some limitations of vibe checking as an evaluation tool?
-##### ✅ Answer:
+## ❓ Question #1
 
-### 🚧 Advanced Build (OPTIONAL):
+**What are some limitations of vibe checking as an evaluation tool?**
+
+### ✅ Answer
+
+Vibe checking has several significant limitations as an evaluation tool. First, it lacks systematic methodology, being inherently unstructured and informal without standardized procedures or clear pass/fail criteria, making results highly subjective and dependent on the evaluator's personal judgment. Second, it provides limited scope and coverage, testing only a small subset of possible inputs and scenarios while potentially missing critical edge cases, corner cases, or failure modes that occur under specific conditions. Third, vibe checking suffers from bias and inconsistency, with results varying significantly between different evaluators due to confirmation bias and subjective interpretation, lacking reproducibility across testing sessions. Fourth, it is inadequate for production systems, as the informal approach cannot detect subtle but critical issues that might cause problems in real-world, high-stakes environments, lacking the rigor needed for systems requiring reliability guarantees. Fifth, it provides no quantitative metrics, offering only qualitative, anecdotal feedback that cannot measure performance improvements over time or enable objective comparison between different systems or versions. Finally, vibe checking may create a false sense of security by giving developers confidence in systems with significant flaws, potentially leading to premature deployment of inadequately tested systems that miss critical issues manifesting under specific conditions. While vibe checking serves as a useful initial screening tool to catch obvious failures, it should be supplemented with more rigorous, systematic evaluation methods for any production-ready system.
+
+
+
+---
+
+## 🚧 Advanced Build (OPTIONAL)
 
 Please make adjustments to your application that you believe will improve the vibe check you completed above, then deploy the changes to your Vercel domain [(see these instructions from your Challenge project)](https://github.com/AI-Maker-Space/The-AI-Engineer-Challenge/blob/main/README.md) and redo the above vibe check.
 
-> NOTE: You may reach for improving the model, changing the prompt, or any other method.
+> **Note:** You may reach for improving the model, changing the prompt, or any other method.
 
-#### 🏗️ Activity #1
-##### Adjustments Made:
+### 🏗️ Activity #1
+
+#### Adjustments Made:
 - _describe adjustment(s) here_
 
-##### Results:
+#### Results:
 1. _Comment here how the change(s) impacted the vibe check of your system_
 2. 
 3. 
@@ -78,36 +131,49 @@ Please make adjustments to your application that you believe will improve the vi
 5.
 
 
-## Submitting Your Homework
+---
+
+## 📤 Submitting Your Homework
+
 ### Main Assignment (Activity #1 only)
+
 Follow these steps to prepare and submit your homework:
-1. Pull the latest updates from upstream into the main branch of your AIE8 repo:
-    - For your initial repo setup see [00_Setting Up Git/README.md](https://github.com/AI-Maker-Space/AIE8/tree/main/00_Setting%20Up%20Git)
-    - To get the latest updates from AI Makerspace into your own AIE8 repo, run the following commands:
-    ```
-    git checkout main
-    git pull upstream main
-    git push origin main
-    ```
+
+1. **Pull the latest updates** from upstream into the main branch of your AIE8 repo:
+   - For your initial repo setup see [00_Setting Up Git/README.md](https://github.com/AI-Maker-Space/AIE8/tree/main/00_Setting%20Up%20Git)
+   - To get the latest updates from AI Makerspace into your own AIE8 repo, run the following commands:
+   ```bash
+   git checkout main
+   git pull upstream main
+   git push origin main
+   ```
+
 2. **IMPORTANT:** Start Cursor from the `01_Prototyping Best Practices & Vibe Check` folder (you can also use the _File -> Open Folder_ menu option of an existing Cursor window)
-3. Create a branch of your `AIE8` repo to track your changes. Example command: `git checkout -b s01-assignment`
-4. Edit this `README.md` file (the one in your `AIE8/01_Prototyping Best Practices & Vibe Check` folder)
-5. Perform a "Vibe check" evaluation your AI-Engineering-Challenge system using the five questions provided above 
-6. For each Activity question:
-    - Define the “Aspect Tested”
-    - Comment on how your system performed on it. 
-7. Provide an answer to `❓Question #1:` after the `✅ Answer:` prompt
-8. Add, commit and push your modified `README.md` to your origin repository.
 
->(NOTE: You should not merge the new document into origin's main branch. This will spare you from update challenges for each future session.)
+3. **Create a branch** of your `AIE8` repo to track your changes. Example command: `git checkout -b s01-assignment`
 
-When submitting your homework, provide the GitHub URL to the tracking branch (for example: `s01-assignment`) you created on your AIE8 repo.
+4. **Edit this `README.md` file** (the one in your `AIE8/01_Prototyping Best Practices & Vibe Check` folder)
 
-### The Advanced Build:
+5. **Perform a "Vibe check" evaluation** of your AI-Engineering-Challenge system using the five questions provided above
+
+6. **For each Activity question:**
+   - Define the "Aspect Tested"
+   - Comment on how your system performed on it
+
+7. **Provide an answer** to `❓Question #1:` after the `✅ Answer:` prompt
+
+8. **Add, commit and push** your modified `README.md` to your origin repository
+
+> **Note:** You should not merge the new document into origin's main branch. This will spare you from update challenges for each future session.
+
+**When submitting your homework, provide the GitHub URL to the tracking branch** (for example: `s01-assignment`) you created on your AIE8 repo.
+
+### The Advanced Build
+
 1. Follow all of the steps (Steps 1 - 8) of the Main Assignment above
 2. Document what you changed and the results you saw in the `Adjustments Made:` and `Results:` sections of the Advanced Build's Assignment #1
-3. Add, commit and push your additional modifications to this `README.md` file to your origin repository.
+3. Add, commit and push your additional modifications to this `README.md` file to your origin repository
 
-When submitting your homework, provide the following on the form:
-+ The GitHub URL to the tracking branch (for example: `s01-assignment`) you created on your AIE8 repo.
-+ The public Vercel URL to your updated Challenge project on your AIE8 repo.
+**When submitting your homework, provide the following on the form:**
+- The GitHub URL to the tracking branch (for example: `s01-assignment`) you created on your AIE8 repo
+- The public Vercel URL to your updated Challenge project on your AIE8 repo
