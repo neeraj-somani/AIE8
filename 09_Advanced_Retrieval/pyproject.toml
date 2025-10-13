@@ -1,17 +1,63 @@
 [project]
-name = "13-advanced-retrieval"
+name = "advanced-retrieval"
 version = "0.1.0"
-description = "Add your description here"
+description = "Advanced Retrieval with LangChain - Flexible CSV Evaluation Framework"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    # Core dependencies
     "jupyter>=1.1.1",
-    "langchain-experimental>=0.3.4",
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    # Visualization libraries
+    "matplotlib>=3.7.0",
+    "seaborn>=0.12.0",
+    # LangChain ecosystem
     "langchain>=0.3.19",
-    "langchain-cohere==0.4.4",
-    "cohere>=5.12.0,<5.13.0", 
+    "langchain-core>=0.3.19",
+    "langchain-community>=0.3.19",
+    "langchain-experimental>=0.3.4",
     "langchain-openai>=0.3.7",
+    "langchain-cohere==0.4.4",
+    "langchain-text-splitters>=0.3.6",
+    # Vector stores and retrieval
     "qdrant-client>=1.13.2",
+    "langchain-qdrant>=0.2.0",
     "rank-bm25>=0.2.2",
-    "langchain-qdrant>=0.2.0",  
+    # External APIs
+    "cohere>=5.12.0,<5.13.0",
+    # Evaluation framework
+    "ragas>=0.3.2",
+    # Monitoring and tracing
+    "langsmith>=0.1.0",
+    # Additional utilities
+    "openai>=1.0.0",
+    "pillow>=10.0.0",
+    "pymupdf>=1.23.0",
+    "rapidfuzz>=3.0.0",
 ]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+
+[tool.black]
+line-length = 88
+target-version = ['py313']
+
+[tool.mypy]
+python_version = "3.13"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
