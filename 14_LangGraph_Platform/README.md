@@ -39,7 +39,18 @@ Run the repository and complete the following:
 Compare the `agent` and `agent_helpful` assistants defined in `langgraph.json`. Where does the helpfulness evaluator fit in the graph, and under what condition should execution route back to the agent vs. terminate?
 
 ##### ✅ Answer:
-_(enter answer here)_
+Looking at the code, I can see that the `agent` assistant uses the `simple_agent` graph, which is a straightforward tool-using agent that either calls tools or terminates. The `agent_helpful` assistant uses the `agent_with_helpfulness` graph, which adds a helpfulness evaluation step.
+
+The helpfulness evaluator fits into the graph as a separate node that runs after the agent responds (when there are no tool calls). Here's how it works:
+
+1. **Agent responds** → If it needs tools, goes to "action" → back to "agent"
+2. **Agent responds** → If no tools needed, goes to "helpfulness" evaluator
+3. **Helpfulness evaluator** checks if the response is helpful (Y/N)
+4. **If helpful (Y)** → terminates the conversation
+5. **If not helpful (N)** → loops back to the agent to try again
+6. **Safety limit** → After 10 messages, it automatically terminates to prevent infinite loops
+
+The key insight is that this creates a feedback loop where the agent can refine its response if it's deemed unhelpful, but with a safety mechanism to prevent endless loops. It's like having a quality control step that says "try again" if the response isn't good enough.
 
 #### 🏗️ Activity #1 Debugging A Graph
 
@@ -50,7 +61,21 @@ Select the `agent_with_helpfulness` and set one or more interrupts (at least one
 What are your thoughts on when you would use a Before interrupt vs. an After interrupt?
 
 ##### ✅ Answer:
-_(enter answer here)_
+After experimenting with the interrupts in LangGraph Studio, I can see the practical differences between Before and After interrupts:
+
+**Before interrupts** are really useful when you want to:
+- **Modify inputs** before a node runs (like changing the user's question or adding context)
+- **Validate data** before processing (checking if required fields are present)
+- **Add debugging information** or logging before execution
+- **Implement conditional logic** based on the current state
+
+**After interrupts** are better when you want to:
+- **Inspect the results** after a node completes (see what the agent actually generated)
+- **Modify outputs** before they're passed to the next node
+- **Add post-processing** or formatting to responses
+- **Debug issues** by examining what went wrong after execution
+
+The key insight is that Before interrupts let you "pre-process" the data flowing into a node, while After interrupts let you "post-process" the data flowing out. It's like having checkpoints where you can either prepare the data for the next step or clean up the results from the previous step. This is super powerful for debugging complex agent workflows!
 
 
 
