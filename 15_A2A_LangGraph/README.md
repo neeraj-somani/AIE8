@@ -89,6 +89,26 @@ What are the core components of an `AgentCard`?
 
 ##### ✅ Answer:
 
+An `AgentCard` is a metadata structure that describes an AI agent's capabilities and characteristics, enabling standardized discovery and communication in the A2A protocol. The core components of an `AgentCard` include:
+
+1. **`name`**: A descriptive name for the agent (e.g., "General Purpose Agent")
+2. **`description`**: A text description explaining what the agent does and its purpose
+3. **`url`**: The endpoint URL where the agent service is accessible
+4. **`version`**: Version identifier for the agent (e.g., "1.0.0")
+5. **`default_input_modes`**: Supported content types the agent can receive (text, images, structured data, etc.)
+6. **`default_output_modes`**: Supported content types the agent can produce in responses
+7. **`capabilities`**: An `AgentCapabilities` object specifying features like:
+   - `streaming`: Whether the agent supports streaming responses
+   - `push_notifications`: Whether the agent supports push notifications
+8. **`skills`**: A list of `AgentSkill` objects, each describing a specific capability with:
+   - `id`: Unique identifier for the skill
+   - `name`: Human-readable skill name
+   - `description`: What the skill does
+   - `tags`: Keywords for skill discovery
+   - `examples`: Example queries that utilize this skill
+
+The AgentCard serves as a "business card" for agents, allowing other agents and systems to discover, understand, and properly interact with the agent's capabilities without needing to know its internal implementation details.
+
 <br />
 
 ### ❓ Question #2:
@@ -96,6 +116,22 @@ What are the core components of an `AgentCard`?
 Why is A2A (and other such protocols) important in your own words?
 
 ##### ✅ Answer:
+
+A2A (Agent-to-Agent) protocol and similar standardized protocols are critically important for several reasons:
+
+**1. Standardized Communication:** Just as HTTP allows different web browsers and servers to communicate seamlessly, A2A provides a common language that enables agents built with different frameworks, by different teams, or for different purposes to interact with each other reliably. Without such protocols, each agent would need custom integration code for every other agent it wants to communicate with, which doesn't scale.
+
+**2. Interoperability and Composability:** A2A enables a "lego block" approach to building AI systems. Agents can discover each other's capabilities through AgentCards, understand what services they offer, and compose complex workflows by chaining together specialized agents. This allows building sophisticated multi-agent systems where each agent focuses on what it does best, rather than trying to build monolithic agents that do everything.
+
+**3. Metadata Discovery:** The protocol includes mechanisms like AgentCards that allow agents to advertise their capabilities, input/output formats, and skills. This enables dynamic discovery and matching - an agent can find another agent with the right capabilities for a specific task without hardcoding relationships.
+
+**4. Evaluation and Quality Control:** A2A supports evaluation mechanisms like the helpfulness loop we implemented, allowing agents to assess whether responses meet quality standards and iterate when needed. This built-in evaluation capability is essential for maintaining reliable agent interactions, especially in autonomous systems where agents interact without human oversight.
+
+**5. Future-Proofing and Ecosystem Growth:** Standardized protocols create ecosystems. As more agents adopt A2A, the entire ecosystem becomes more valuable - similar to how the web grew because HTTP/HTML standards allowed different technologies to work together. This encourages innovation while maintaining compatibility.
+
+**6. Enterprise Adoption:** For organizations, standardized protocols reduce vendor lock-in and make it easier to integrate agents from different providers or swap implementations without rewriting integration code. This is crucial for enterprise adoption where systems need to work together across organizational boundaries.
+
+In essence, A2A and similar protocols transform agent development from isolated silos into a connected ecosystem, enabling the kind of collaborative AI systems that will be necessary for complex, real-world applications.
 
 <br /><br />
 

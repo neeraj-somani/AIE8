@@ -1,0 +1,120 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+.env
+.env.local
+.env.*.local
+*.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints/
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+
+# Type checkers
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# OS-specific
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Cache directories
+.cache/
+.pcache/
+
+# LangGraph/LangChain specific
+.langgraph/
+.langgraph_api/
+*.db
+*.sqlite
+*.sqlite3
+
+# Data files (optional - uncomment if you don't want to track data)
+# data/*.pdf
+# data/*.csv
+# data/*.parquet
+# !data/.gitkeep
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# uv specific
+# Note: uv.lock should be committed for reproducible builds
+# Only ignore if you want to exclude it
+# uv.lock
+
+# Qdrant vector database
+qdrant_storage/
+qdrant_data/
+
+# Model cache (if using local models)
+.models/
+model_cache/
+
+# Test outputs
+test_outputs/
+test_results/
