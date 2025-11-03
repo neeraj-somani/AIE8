@@ -6,14 +6,18 @@ The guardrails CLI has a bug in version 0.5.14, so use this script instead.
 Usage:
     uv run python configure_guardrails.py [API_KEY]
 
-Or set the API key via environment variable:
+Or set the API key via environment variable or .env file:
     export GUARDRAILS_API_KEY=your_api_key_here
     uv run python configure_guardrails.py
+    
+    # Or create a .env file with:
+    # GUARDRAILS_API_KEY=your_api_key_here
 """
 
 import os
 import sys
 from pathlib import Path
+from dotenv import load_dotenv
 
 
 def get_config_path() -> Path:
@@ -35,13 +39,16 @@ def configure_guardrails(api_key: str):
     with open(config_path, "w") as f:
         json.dump(config, f, indent=2)
     
-    print(f"✅ Guardrails API key configured successfully!")
+    print("Guardrails API key configured successfully!")
     print(f"   Config saved to: {config_path}")
-    print(f"   ⚠️  Keep your API key secret and do not commit it to git!")
+    print("   WARNING: Keep your API key secret and do not commit it to git!")
 
 
 def main():
-    # Check for API key in environment variable first
+    # Load environment variables from .env file if it exists
+    load_dotenv()
+    
+    # Check for API key in environment variable first (from .env or system env)
     api_key = os.getenv("GUARDRAILS_API_KEY")
     
     # Then check command line argument
@@ -50,13 +57,13 @@ def main():
     
     # If still no key, prompt for it
     if not api_key:
-        print("🛡️  Guardrails AI Configuration")
+        print("Guardrails AI Configuration")
         print("   Get your API key from: https://hub.guardrailsai.com/keys")
         print()
         api_key = input("Enter your Guardrails AI API key: ").strip()
     
     if not api_key:
-        print("❌ Error: API key is required")
+        print("ERROR: API key is required")
         print("\nUsage:")
         print("  uv run python configure_guardrails.py [API_KEY]")
         print("  or")

@@ -8,6 +8,7 @@ dependencies = [
     "langchain_community==0.3.0",
     "langchain_openai==0.2.0",
     "langchain-core==0.3.59",
+    "langchain_text_splitters>=0.3.0",
     "langgraph>=0.2.0",
     "numpy==1.26.4",
     "tenacity==8.1.0",
@@ -22,7 +23,9 @@ dependencies = [
     "cryptography==44.0.3",
     "guardrails-ai==0.6.7",
     "click==8.0.0",
+    "python-dotenv>=1.0.0",
     "transformers>=4.11.3",
     "torch>=2.1.1",
     "accelerate>=1.11.0",
+    "langchain>=0.2.0",
 ]

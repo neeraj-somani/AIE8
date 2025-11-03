@@ -53,6 +53,12 @@ Get your Guardrails AI API key from [here](https://hub.guardrailsai.com/keys).
 
 ### 3. Install Required Guards
 
+**Recommended method (Windows-compatible):**
+```bash
+uv run python install_guardrails_guards.py
+```
+
+**Alternative CLI method** (may have Unicode issues on Windows):
 ```bash
 uv run guardrails hub install hub://tryolabs/restricttotopic
 uv run guardrails hub install hub://guardrails/detect_jailbreak
@@ -60,6 +66,11 @@ uv run guardrails hub install hub://guardrails/competitor_check
 uv run guardrails hub install hub://arize-ai/llm_rag_evaluator
 uv run guardrails hub install hub://guardrails/profanity_free
 uv run guardrails hub install hub://guardrails/guardrails_pii
+```
+
+**Verify installation:**
+```bash
+uv run python verify_guardrails_installation.py
 ```
 
 ## 🚧 Advanced Build:
